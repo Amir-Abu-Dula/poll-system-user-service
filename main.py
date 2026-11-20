@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from controller.test_controller import router as test_router
+from controller.user_controller import router as user_router
 from database import database
 
 
@@ -18,3 +19,4 @@ async def lifespan(app: FastAPI):
 app: FastAPI = FastAPI(title="User Service", lifespan=lifespan)
 
 app.include_router(test_router)
+app.include_router(user_router)
