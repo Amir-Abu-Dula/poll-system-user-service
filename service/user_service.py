@@ -1,6 +1,7 @@
 from typing import List, Optional
 
 from fastapi import HTTPException, status
+from api.internal_api.poll_service import poll_service_api
 
 from model.user import User
 from repository import user_repository
@@ -59,6 +60,7 @@ async def update_user(user_id: int, user: User) -> User:
 
 async def delete_user_by_id(user_id: int) -> None:
     await get_user_by_id(user_id)
+    await poll_service_api.delete_answers_by_user_id(user_id)
     await user_repository.delete_user_by_id(user_id)
 
 async def register_user(user_id: int) -> User:
